@@ -49,4 +49,4 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **Tool** | Gemini |
 | **What I asked** | Shared my implementation of `src/db.py`, `src/bookings.py`, and `src/api.py` to consult on SQLite foreign key constraints, debug JSON response formatting, and check consistency with Labs 1–4. |
 | **What I accepted** | Accepted fixing `get_booking()` to map `snake_case` database columns to `camelCase` JSON keys and adding `PRAGMA foreign_keys = ON;` on connection, verified by running `unittest`. |
-| **What I rejected, and why** | Rejected adding extra endpoints for `Cancel Booking` and `Check In Ticket`, keeping the code strictly focused on one vertical slice (`UC2 Book Ticket`). |
+| **What I rejected, and why** | Rejected adding extra endpoints for `Cancel Booking` and `Check In Ticket`, keeping the code focused on one vertical slice (`UC2 Book Ticket`). |
