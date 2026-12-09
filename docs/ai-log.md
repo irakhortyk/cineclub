@@ -41,3 +41,12 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | After drafting my C4 model in `workspace.dsl` and writing ADR-001, I asked to verify the Structurizr DSL syntax, check consistency with the actors in Lab 1 and participants in Lab 3, and review the structure of the decision record. |
 | **What I accepted** | Accepted the verification that the `Web App`, `API`, and `Database` containers match the sequence diagram lifelines and that the external `Payment Service` is tagged as `External`, then rendered and exported `context.svg` and `containers.svg` in Structurizr Playground. |
 | **What I rejected, and why** | Rejected adding a separate background worker container for expiring unpaid bookings, keeping expiration logic inside the `API` container to avoid unnecessary deployment complexity for a small system. |
+
+## Lab 5 — 2026-12-09
+
+| | |
+|---|---|
+| **Tool** | Gemini |
+| **What I asked** | Shared my implementation of `src/db.py`, `src/bookings.py`, and `src/api.py` to consult on SQLite foreign key constraints, debug JSON response formatting, and check consistency with Labs 1–4. |
+| **What I accepted** | Accepted fixing `get_booking()` to map `snake_case` database columns to `camelCase` JSON keys and adding `PRAGMA foreign_keys = ON;` on connection, verified by running `unittest`. |
+| **What I rejected, and why** | Rejected adding extra endpoints for `Cancel Booking` and `Check In Ticket`, keeping the code strictly focused on one vertical slice (`UC2 Book Ticket`). |
