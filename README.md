@@ -1,15 +1,14 @@
 # Name of Your System
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+_CineClub is a web system for booking tickets at a small campus cinema. Managers schedule movie screenings with a limited number of seats; viewers browse upcoming movies and book tickets online. Today, reservations are handled via messages and spreadsheets, which leads to double-booked seats and unpaid reservations blocking the hall. CineClub automates seat availability checks, payment confirmation, and automatic expiration of unpaid bookings._
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | _ Khortiuk Iryna, IPZ-33_ |
+| **Roles** | _Viewer, Manager_ |
+| **Main use case** | _UC2 Book Ticket_ |
+| **Entity with a life cycle** | _Booking (PendingPayment $\rightarrow$ Paid, Used, Cancelled, Expired)_ |
+| **External system** | _Payment Service_ |
 
 ## Labs
 
@@ -30,7 +29,7 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
+| BR-1 | _A screening has a fixed capacity (number of seats); a viewer cannot book a ticket if no free seats remain.._ |
+| BR-2 | _An unpaid booking (PendingPayment) automatically expires after 15 minutes, releasing the seat for other viewers._ |
 
 <!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
