@@ -1,33 +1,35 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+workspace "CineClub" "Ticket booking system for a small campus cinema: browse screenings, book tickets, check in." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        viewer = person "Viewer" "Browses upcoming movies and books tickets for screenings"
+        manager = person "Manager" "Schedules screenings and validates tickets at the entrance"
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        cineClub = softwareSystem "CineClub" "Screenings, seat reservations, and ticket validation for a campus cinema" {
+            webApp = container "Web App" "User interface for viewers and managers" "HTML, JavaScript" "Browser"
+            api = container "API" "Business rules, booking lifecycle, and REST API" "Python"
+            database = container "Database" "Movies, genres, screenings, bookings, and payment events" "SQLite" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        paymentService = softwareSystem "Payment Service" "Processes online ticket payments and refunds" "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
+        viewer -> webApp "Browses screenings and books tickets with"
+        manager -> webApp "Schedules screenings and checks in tickets with"
         webApp -> api "Calls" "JSON/HTTP"
         api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        api -> paymentService "Creates payment sessions and requests refunds via" "HTTPS/JSON"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext cineClub "context" {
             include *
             autolayout tb
         }
-        container yourSystem "containers" {
+
+        container cineClub "containers" {
             include *
             autolayout tb
         }
+
         styles {
             element "Person" {
                 shape Person
@@ -39,19 +41,20 @@ workspace "Name of Your System" "One sentence: what the system is for." {
                 color #ffffff
             }
             element "External" {
-                background #8a8a8a
+                background #999999
                 color #ffffff
             }
             element "Container" {
                 background #438dd5
                 color #ffffff
             }
-            element "Database" {
-                shape Cylinder
-            }
             element "Browser" {
                 shape WebBrowser
             }
+            element "Database" {
+                shape Cylinder
+            }
         }
     }
+
 }
