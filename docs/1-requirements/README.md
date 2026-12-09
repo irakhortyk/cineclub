@@ -8,33 +8,36 @@ Source: [use-case-diagram.puml](use-case-diagram.puml)
 
 | Actor | Kind | What they want from the system |
 |---|---|---|
-| **Role One** | primary, a person | _TODO_ |
-| **Role Two** | primary, a person | _TODO_ |
-| **External System** | supporting, an external system | _TODO: what the system uses it for_ |
+| **Viewer** | primary, a person | browses movies and books tickets for screenings |
+| **Manager** | primary, a person | schedules screenings and validates tickets at the entrance |
+| **Payment Service** | supporting, an external system | processes ticket payments and refunds |
 
-## Use case specification: UC2 Do Something Else
-
-<!-- Replace the title with the number and the name of YOUR main use case — the same name as in the diagram. -->
+## Use case specification: UC2 Book Ticket
 
 | Field | Content |
 |---|---|
-| **Primary actor** | _TODO: the actor who starts the use case_ |
+| **Primary actor** | Viewer |
 | **Level** | user goal |
-| **Precondition** | _TODO: what is already true before the use case starts (for example: the customer is signed in)_ |
-| **Success guarantee** | _TODO: what is true in the system after success — something you could check in the database_ |
+| **Precondition** | The viewer is signed in. |
+| **Success guarantee** | A booking with the status `PendingPayment` is stored for this viewer and screening, the requested seats are reserved, and a payment session is initiated. |
 
 **Main success scenario**
 
-1. _TODO: Role One does …_
-2. _TODO: System does …_
-3. _TODO_
-4. _TODO_
-5. _TODO_
+1. Viewer chooses a screening from the list of upcoming screenings.
+2. System shows the movie details, screening time, ticket price, and the number of available seats.
+3. Viewer specifies the number of seats and submits the booking request.
+4. System checks that the screening has not started yet and has enough available seats.
+5. System creates a booking with the status `PendingPayment` and reserves the seats.
+6. System requests a payment link from the Payment Service.
+7. System shows the booking details and redirects the viewer to complete the payment.
 
 **Extensions**
 
-- **2a.** _TODO: the condition_:
-  _TODO: what the system does. The use case continues at step … / The use case ends._
-- **4a.** _TODO_
+- **4a.** The screening has fewer available seats than requested:
+  System refuses the booking and shows the remaining seat count. The use case continues at step 1.
+- **4b.** The screening has already started:
+  System refuses the booking and informs the viewer. The use case ends.
+- **6a.** The Payment Service does not respond:
+  System cancels the pending booking, releases the reserved seats, and informs the viewer to try again later. The use case ends.
 
-**Words used above.** _TODO (optional): every word that a reader could understand in two ways, with one meaning._
+**Words used above.** *Upcoming screening* — a scheduled screening whose start time has not passed yet. *Available seats* — the screening's total capacity minus seats in active bookings (`PendingPayment`, `Paid`, or `Used`).
