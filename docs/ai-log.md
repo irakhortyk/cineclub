@@ -32,3 +32,12 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | After creating my own sequence diagram for `UC2 Book Ticket` and state machine for `Booking`, I shared `docs/3-behavior/README.md` to check the Mermaid syntax, verify that every synchronous request had a reply, and confirm that all states matched `BookingStatus` from Lab 2. |
 | **What I accepted** | Accepted the syntax check confirming that the `alt` branches align with extensions `4a`, `4b`, and `6a`, and verified both rendered diagrams in GitHub Preview without errors. |
 | **What I rejected, and why** | Rejected the suggestion to add an extra `PaymentFailed` state to the state diagram, as keeping the booking in `PendingPayment` until the 15-minute timeout expires matches the state enumeration defined in Lab 2. |
+
+## Lab 4 — 2026-12-09
+
+| | |
+|---|---|
+| **Tool** | Gemini |
+| **What I asked** | After drafting my C4 model in `workspace.dsl` and writing ADR-001, I asked to verify the Structurizr DSL syntax, check consistency with the actors in Lab 1 and participants in Lab 3, and review the structure of the decision record. |
+| **What I accepted** | Accepted the verification that the `Web App`, `API`, and `Database` containers match the sequence diagram lifelines and that the external `Payment Service` is tagged as `External`, then rendered and exported `context.svg` and `containers.svg` in Structurizr Playground. |
+| **What I rejected, and why** | Rejected adding a separate background worker container for expiring unpaid bookings, keeping expiration logic inside the `API` container to avoid unnecessary deployment complexity for a small system. |
